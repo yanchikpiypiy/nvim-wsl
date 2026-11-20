@@ -24,6 +24,7 @@ opt.scrolloff = 8
 opt.splitright = true
 opt.splitbelow = true
 opt.inccommand = "split"
+opt.jumpoptions = "stack,view"
 -- Default border for every float (LSP hover, diagnostics, blink menus)
 opt.winborder = "rounded"
 -- System clipboard: auto-sync every yank to the + register.
