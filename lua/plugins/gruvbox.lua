@@ -2,6 +2,5 @@
 -- applies the colorscheme at startup.
 return {
     "ellisonleao/gruvbox.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
 }
