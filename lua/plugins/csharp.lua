@@ -25,7 +25,7 @@ return {
             }
             or nil -- fall back to roslyn.nvim's default if the dll isn't there
 
-        -- Review copies (../<repo>.review/*, see config/review.lua) are throwaway worktrees
+        -- Review copies (../<repo>.review/*, see lua/review/) are throwaway worktrees
         -- with no obj/ folders, so each one would cold-start its own Roslyn and load the whole
         -- solution. Skip them unless the review panel's `l` opts in (vim.g.review_roslyn).
         --

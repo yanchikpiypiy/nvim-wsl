@@ -228,7 +228,7 @@ return {
             end
         end
 
-        -- Bridge so the review module (config/review.lua), which sets the base on
+        -- Bridge so the review module (lua/review/), which sets the base on
         -- its own code path, can rescue absent-at-base files the same way <leader>gm
         -- does. Buffers opened afterwards are still caught by the autocmd below.
         _G.__gitsigns_fixup_all = fixup_all

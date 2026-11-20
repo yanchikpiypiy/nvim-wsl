@@ -16,15 +16,15 @@ return {
                     lualine_a = { "mode" },
                     lualine_b = {
                         "branch", "diff", "diagnostics",
-                        -- Local-review badge (config/review.lua). Bright so it's
+                        -- Local-review badge (lua/review/). Bright so it's
                         -- obvious you're diffing against a review base, not editing.
                         {
                             function()
-                                local ok, r = pcall(require, "config.review")
+                                local ok, r = pcall(require, "review")
                                 return (ok and r.status()) or ""
                             end,
                             cond = function()
-                                local ok, r = pcall(require, "config.review")
+                                local ok, r = pcall(require, "review")
                                 return ok and r.is_active()
                             end,
                             color = { fg = "#1a1a1a", bg = "#e5c07b", gui = "bold" },

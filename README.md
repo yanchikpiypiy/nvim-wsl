@@ -128,7 +128,10 @@ Opens the folder as plain text. Edit it like any buffer, then `:w` to apply. Sim
 | `ih` | Select hunk (text object) |
 | `:DiffviewOpen [main...HEAD]` | Side-by-side buffer diff (no key; `q` closes) |
 
-#### Review mode (`lua/config/review.lua`)
+#### Review mode (`lua/review/`)
+Split by job: `util` git/path helpers · `worktree` review copies · `scope` base + changed files ·
+`panel` sidebar and its keys · `pickers` the `s`/`w` menus · `init` session, public API, autocmds.
+
 A left sidebar listing what a scope changed; opening a file sets the gitsigns diff base
 to match, so `]c`/`[c` walk exactly that scope's hunks.
 
