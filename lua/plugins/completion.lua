@@ -94,7 +94,6 @@ return {
                     },
                 },
                 menu = {
-                    border = "rounded",
                     draw = {
                         treesitter = { "lsp" },
                         columns = {
@@ -108,7 +107,6 @@ return {
                     auto_show          = true,
                     auto_show_delay_ms = 100,
                     window = {
-                        border      = "rounded",
                         min_width   = 20,
                         max_width   = 80,
                         max_height  = 20,
@@ -119,7 +117,6 @@ return {
 
             signature = {
                 enabled = true,
-                window  = { border = "rounded" },
             },
         },
     },

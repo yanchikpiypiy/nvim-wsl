@@ -17,6 +17,15 @@ opt.guicursor = "a:block"
 opt.fileformats = { "unix", "dos" }
 opt.updatetime = 250
 opt.timeoutlen = 300
+opt.undofile = true
+opt.ignorecase = true
+opt.smartcase = true
+opt.scrolloff = 8
+opt.splitright = true
+opt.splitbelow = true
+opt.inccommand = "split"
+-- Default border for every float (LSP hover, diagnostics, blink menus)
+opt.winborder = "rounded"
 -- System clipboard: auto-sync every yank to the + register.
 -- Explicit <leader>y/Y/p maps also live in keymaps.lua as a fallback.
 opt.clipboard = "unnamedplus"
@@ -58,7 +67,6 @@ vim.diagnostic.config({
     update_in_insert = false,
     severity_sort = true,
     float = {
-        border = "rounded",
         source = true,
         header = "",
         prefix = "",
