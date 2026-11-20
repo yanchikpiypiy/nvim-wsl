@@ -1,35 +1,29 @@
--- Strip CommonMark backslash escapes from Roslyn hover docs (e.g. v1\.0 → v1.0)
-vim.lsp.buf.hover = function()
+-- Roslyn hover docs come with CommonMark escapes and HTML entities (v1\.0, &lt;); clean them before display
+local entities = { nbsp = " ", lt = "<", gt = ">", amp = "&", quot = '"', apos = "'" }
+local function roslyn_hover()
     local bufnr = vim.api.nvim_get_current_buf()
-    local winnr = vim.api.nvim_get_current_win()
-    local clients = vim.lsp.get_clients({ bufnr = bufnr })
-    local offset_encoding = clients[1] and clients[1].offset_encoding or "utf-16"
-    local params = vim.lsp.util.make_position_params(winnr, offset_encoding)
-    vim.lsp.buf_request(bufnr, "textDocument/hover", params, function(err, result, ctx, config)
-        if result and result.contents then
-            local val = type(result.contents) == "table" and result.contents.value or result.contents
-            if type(val) == "string" then
-                val = val:gsub("\\([%p])", "%1")
-                val = val:gsub("&nbsp;", " ")
-                val = val:gsub("&lt;", "<")
-                val = val:gsub("&gt;", ">")
-                val = val:gsub("&amp;", "&")
-                val = val:gsub("&quot;", '"')
-                val = val:gsub("&apos;", "'")
-                if type(result.contents) == "table" then result.contents.value = val
-                else result.contents = val end
-            end
+    local client = vim.lsp.get_clients({ bufnr = bufnr, name = "roslyn" })[1]
+    if not client then return vim.lsp.buf.hover() end
+    local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+    client:request("textDocument/hover", params, function(_, result)
+        if not (result and result.contents) then return end
+        local c = result.contents
+        local val = type(c) == "table" and c.value or c
+        if type(val) == "string" then
+            val = val:gsub("\\(%p)", "%1"):gsub("&(%a+);", function(e) return entities[e] end)
+            if type(c) == "table" then c.value = val else result.contents = val end
         end
-        config = config or {}
-        config.border = "rounded"
-        vim.lsp.handlers.hover(err, result, ctx, config)
-    end)
+        local lines = vim.lsp.util.convert_input_to_markdown_lines(result.contents)
+        if vim.tbl_isempty(lines) then return end
+        vim.lsp.util.open_floating_preview(lines, "markdown", { focus_id = "textDocument/hover" })
+    end, bufnr)
 end
 
 -- Deduplicate diagnostics (Roslyn sends same diagnostic per project context)
 local orig_diagnostic_handler = vim.lsp.handlers["textDocument/publishDiagnostics"]
 vim.lsp.handlers["textDocument/publishDiagnostics"] = function(err, result, ctx, config)
-    if result and result.diagnostics then
+    local client = vim.lsp.get_client_by_id(ctx.client_id)
+    if client and client.name == "roslyn" and result and result.diagnostics then
         local seen, deduped = {}, {}
         for _, d in ipairs(result.diagnostics) do
             local key = d.range.start.line .. ":" .. d.range.start.character .. ":" .. d.message
@@ -53,7 +47,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local function map(lhs, rhs, desc)
             vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
         end
-        map("K", vim.lsp.buf.hover, "Hover docs")
+        map("K", roslyn_hover, "Hover docs") -- plain hover unless roslyn is attached
         map("gd", sp.lsp_definitions, "Go to definition")
         map("gD", vim.lsp.buf.declaration, "Go to declaration")
         map("gr", sp.lsp_references, "Find references")
@@ -118,10 +112,8 @@ return {
                 vim.lsp.protocol.make_client_capabilities()
             )
 
-            -- Lua
-            vim.lsp.config.lua_ls = {
-                cmd = { "lua-language-server" },
-                root_markers = { ".luarc.json", ".git" },
+            -- Lua (cmd, filetypes, root markers come from nvim-lspconfig's lsp/lua_ls.lua)
+            vim.lsp.config("lua_ls", {
                 capabilities = capabilities,
                 settings = {
                     Lua = {
@@ -131,7 +123,7 @@ return {
                         telemetry = { enable = false },
                     },
                 },
-            }
+            })
 
             -- C / C++
             -- For project-wide references (gr), clangd needs a compile_commands.json.
@@ -164,18 +156,8 @@ return {
                 flags = { allow_incremental_sync = false },
             }
 
-            -- JS / TS / React
-            vim.lsp.config.ts_ls = {
-                cmd = { "typescript-language-server", "--stdio" },
-                root_markers = { "package.json", "tsconfig.json", ".git" },
-                filetypes = {
-                    "javascript",
-                    "javascriptreact",
-                    "typescript",
-                    "typescriptreact",
-                },
-                capabilities = capabilities,
-            }
+            -- JS / TS / React (lspconfig's ts_ls prefers the project's own node_modules server)
+            vim.lsp.config("ts_ls", { capabilities = capabilities })
 
             vim.lsp.enable({ "lua_ls", "clangd", "ts_ls" })
             -- Roslyn handles C# — prevent OmniSharp from auto-starting
