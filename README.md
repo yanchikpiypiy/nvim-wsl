@@ -242,7 +242,7 @@ Run from a terminal (the suite is slow + pnpm, so no in-editor plugin):
 ### Terminal & completion
 | Key | Action |
 |-----|--------|
-| `<C-\>` | Toggle floating terminal (snacks) · inside it: `<Esc><Esc>` normal mode, `q` hides it |
+| `<C-\>` | Toggle floating terminal |
 | insert: `<C-x>` `<C-e>` `<CR>` `<Tab>` `<S-Tab>` | completion: show · cancel · accept · next/snippet · prev |
 | `<leader>uc` | Toggle Copilot completions — flips `vim.g.copilot_blink`, which gates the `copilot` blink source in `lua/plugins/completion.lua`. Copilot has no inline ghost-text here (`suggestion = { enabled = false }` in `lua/plugins/copilot.lua`), so its suggestions only ever arrive inside the blink menu; turning the source off removes them completely while the LSP client stays attached, so flipping it back needs no reload. State is global and resets on restart. |
 
