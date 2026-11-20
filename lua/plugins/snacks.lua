@@ -72,6 +72,8 @@ return {
         -- reloaded) only flashes once in the command line and is easy to miss,
         -- so git actions feel like nothing happened. This surfaces them all.
         input = { enabled = true }, -- styled vim.ui.input (rename prompt etc.)
+        scroll = { enabled = true, animate = { duration = { step = 10, total = 150 }, easing = "inOutSine" } },
+        terminal = { win = { position = "float", border = "rounded" } },
         notifier = {
             enabled = true,
             timeout = 3000,
@@ -110,6 +112,7 @@ return {
         },
     },
     keys = {
+        { [[<c-\>]], function() Snacks.terminal.toggle() end, mode = { "n", "t" }, desc = "Floating terminal" },
         -- Files (scoped to the current repo)
         { "<leader>fs", function() Snacks.picker.files({ cwd = root() }) end, desc = "Find files (current repo)" },
         { "<leader>ff", function() Snacks.picker.smart({ cwd = root() }) end, desc = "Smart find (recent + files)" },
