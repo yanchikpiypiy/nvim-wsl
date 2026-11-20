@@ -22,22 +22,6 @@ return {
         },
     },
 
-    -- Floating terminal
-    {
-        "akinsho/toggleterm.nvim",
-        version = "*",
-        keys = { [[<c-\>]] },
-        cmd = "ToggleTerm",
-        config = function()
-            require("toggleterm").setup({
-                size = 20,
-                open_mapping = [[<c-\>]],
-                direction = "float",
-                float_opts = { border = "curved" },
-            })
-        end,
-    },
-
     -- NOTE: fidget.nvim was removed — the snacks notifier now shows LSP progress
     -- (see the LspProgress autocmd in lua/config/autocmds.lua), so a second
     -- progress UI at the bottom-right was just duplicate messages.
