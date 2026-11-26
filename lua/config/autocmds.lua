@@ -27,7 +27,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- Auto-reload buffers when the file changes on disk (e.g. after applying a
--- stash / checking out / pulling in lazygit or the git CLI). `autoread` is on
+-- stash / checking out / pulling in fugitive or the git CLI). `autoread` is on
 -- by default, but nvim only *checks* for on-disk changes on certain events, so
 -- we nudge it with `:checktime`. Skip command-line/prompt modes where reloading
 -- would be disruptive.
@@ -36,7 +36,7 @@ local reload_group = vim.api.nvim_create_augroup("AutoReloadOnDiskChange", { cle
 -- fired a bare `:checktime` -- which re-stats EVERY loaded buffer -- four times
 -- a second of idle, and stat is far more expensive on Windows than on Linux.
 -- These events cover the cases that actually matter: coming back to the
--- terminal, and returning from lazygit.
+-- terminal, and returning from a git CLI terminal.
 vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
     group = reload_group,
     callback = function()
@@ -67,15 +67,15 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 -- Consistent dismissal: press `q` to close transient / read-only windows.
 -- Neovim's built-in help, quickfix, man, checkhealth, LSP-info and notification
 -- buffers have NO `q` mapping by default (you'd have to `:q`), while the plugin
--- panels you use already close on `q` (trouble, diffview, oil, harpoon,
--- lazygit). This unifies them so the rule is simply:
+-- panels you use already close on `q` (trouble, diffview, oil, harpoon).
+-- This unifies them so the rule is simply:
 --   navigating a panel -> `q`   |   typing in a picker/prompt -> <Esc>
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("CloseWithQ", { clear = true }),
     pattern = {
         "help", "qf", "man", "checkhealth", "lspinfo", "notify",
         "startuptime", "query", "tsplayground", "gitsigns-blame",
-        "dbout", "netrw",
+        "dbout", "netrw", "fugitive",
     },
     callback = function(args)
         vim.bo[args.buf].buflisted = false

@@ -8,7 +8,8 @@ return {
         highlight = { backdrop = false },
         modes = {
             -- f / t / F / T have their own backdrop — turn it off too
-            char = { highlight = { backdrop = false } },
+            -- char = { highlight = { backdrop = false } },
+            char = { enabled = false },  -- plain native f/t/F/T, no highlights
         },
     },
     keys = {

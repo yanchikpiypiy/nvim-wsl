@@ -29,7 +29,7 @@ themselves; the things below do not.
 | **C compiler** | building those parsers | MSVC, or MSYS2/mingw |
 | **Nerd Font** | every icon in the statusline, picker, explorer, git signs | [nerdfonts.com](https://www.nerdfonts.com/) |
 
-**Node.js** is only needed for `ts_ls` and Copilot. A C#-only user can skip it.
+**Node.js** is only needed for `ts_ls`. A C#-only user can skip it.
 
 ---
 
@@ -87,14 +87,6 @@ There is **no C# formatter configured** — C# formats through Roslyn's LSP form
 
 ---
 
-## GitHub Copilot
-
-`copilot.lua` loads on `InsertEnter` and feeds the blink completion menu (no inline ghost
-text). Authenticate once with `:Copilot auth`. Requires a Copilot subscription.
-Toggle its completions with `<leader>uc`. Without a subscription, nothing else breaks.
-
----
-
 ## First launch
 
 1. Install the system tools above, and the .NET SDK if you write C#.
@@ -102,8 +94,7 @@ Toggle its completions with `<leader>uc`. Without a subscription, nothing else b
 3. `:MasonUpdate`, then **`:MasonInstall roslyn`** (the C# server; nothing else needs this).
 4. Treesitter parsers compile automatically on `VeryLazy`. `:checkhealth nvim-treesitter`
    if something looks unhighlighted.
-5. `:Copilot auth` if you use Copilot.
-6. `:checkhealth` to catch anything missing from the table above.
+5. `:checkhealth` to catch anything missing from the table above.
 
 ---
 
@@ -111,5 +102,3 @@ Toggle its completions with `<leader>uc`. Without a subscription, nothing else b
 
 - `lua/config/secrets.lua` is gitignored and no longer used by anything. If you have one
   from an older checkout, it is dead weight — delete it.
-- Do **not** probe this config with scripted `nvim --headless` runs that enter insert mode.
-  See the comment at the top of `lua/plugins/copilot.lua`.

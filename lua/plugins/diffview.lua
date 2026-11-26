@@ -1,4 +1,4 @@
--- Full-window git diff + file history viewer (complements lazygit/gitsigns).
+-- Full-window git diff + file history viewer (complements fugitive/gitsigns).
 -- Lazy-loaded on the keys/commands below, so it costs nothing at startup.
 return {
     "sindrets/diffview.nvim",

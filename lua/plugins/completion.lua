@@ -13,7 +13,6 @@ return {
         "saghen/blink.cmp",
         dependencies = {
             "rafamadriz/friendly-snippets",
-            "giuxtaposition/blink-cmp-copilot",
         },
         version = "*",
         opts = {
@@ -58,22 +57,10 @@ return {
             },
 
             sources = {
-                default = { "lsp", "path", "copilot", "snippets", "buffer" },
+                default = { "lsp", "path", "snippets", "buffer" },
                 providers = {
                     lsp = {
                         score_offset = 10,
-                    },
-                    copilot = {
-                        name         = "copilot",
-                        module       = "blink-cmp-copilot",
-                        -- <leader>uc flips this off; nil means on.
-                        enabled      = function() return vim.g.copilot_blink ~= false end,
-                        score_offset = 100,
-                        async        = true,
-                        -- Hard bound on top of async: the Copilot server does
-                        -- failing org-agent lookups and DNS misses in this
-                        -- setup, so cap how long it can hold a slot.
-                        timeout_ms   = 500,
                     },
                     snippets = {
                         score_offset = 50,

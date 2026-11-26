@@ -26,12 +26,6 @@ map("n", "<leader>lh", function()
     vim.notify(enabled and "Inlay hints off" or "Inlay hints on", vim.log.levels.INFO)
 end, vim.tbl_extend("force", opts, { desc = "Toggle inlay hints" }))
 
--- Copilot completions toggle (blink source; copilot's inline suggestions are off)
-map("n", "<leader>uc", function()
-    vim.g.copilot_blink = vim.g.copilot_blink == false
-    vim.notify(vim.g.copilot_blink and "Copilot completions on" or "Copilot completions off", vim.log.levels.INFO)
-end, vim.tbl_extend("force", opts, { desc = "Toggle Copilot completions" }))
-
 -- Theme picker (live preview while hovering; Esc restores)
 map("n", "<leader>ut", function() require("config.theme").pick() end,
     vim.tbl_extend("force", opts, { desc = "Pick theme" }))
@@ -56,3 +50,17 @@ map("n", "<A-Down>",  "<C-w>j", vim.tbl_extend("force", opts, { desc = "Window d
 map("n", "<leader>q",  "<C-w>c", vim.tbl_extend("force", opts, { desc = "Close split" }))
 map("n", "<leader>o",  "<C-w>o", vim.tbl_extend("force", opts, { desc = "Close other splits" }))
 map("n", "<leader>bd", function() Snacks.bufdelete() end, vim.tbl_extend("force", opts, { desc = "Close file, keep layout" }))
+
+-- Line editing (mostly ThePrimeagen's remaps)
+map("n", "<leader>sl", "i<CR><Esc>", vim.tbl_extend("force", opts, { desc = "Split line at cursor" }))
+map("v", "J", ":m '>+1<CR>gv=gv", vim.tbl_extend("force", opts, { desc = "Move selection down" }))
+map("v", "K", ":m '<-2<CR>gv=gv", vim.tbl_extend("force", opts, { desc = "Move selection up" }))
+map("n", "J", "mzJ`z", vim.tbl_extend("force", opts, { desc = "Join lines, keep cursor" }))
+map("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word in file" })
+map("n", "Q", "<nop>", opts)
+
+-- Keep the cursor centered when scrolling / jumping between search matches
+map("n", "<C-d>", "<C-d>zz", opts)
+map("n", "<C-u>", "<C-u>zz", opts)
+map("n", "n", "nzzzv", opts)
+map("n", "N", "Nzzzv", opts)

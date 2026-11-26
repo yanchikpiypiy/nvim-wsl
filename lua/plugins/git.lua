@@ -1,26 +1,8 @@
+-- Fugitive: :Git status window (s stage, u unstage, = diff, cc commit) + any :Git command.
 return {
-    "kdheepak/lazygit.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
+    "tpope/vim-fugitive",
+    cmd = { "Git", "G", "Gdiffsplit", "Gvdiffsplit", "Gread", "Gwrite", "Gclog" },
     keys = {
-        { "<leader>gg", "<cmd>LazyGit<CR>", desc = "Open LazyGit" },
+        { "<leader>gg", "<cmd>Git<CR>", desc = "Git status (fugitive)" },
     },
-    config = function()
-        -- When lazygit (running in its float) opens a file via `e`
-        -- (nvim --server $NVIM --remote-tab ...), the file lands in this
-        -- session but the float stays drawn on top. Close the float as soon
-        -- as a real file buffer is entered so we land on the new tab.
-        vim.api.nvim_create_autocmd("BufWinEnter", {
-            callback = function(args)
-                if vim.bo[args.buf].buftype ~= "" then
-                    return
-                end
-                for _, win in ipairs(vim.api.nvim_list_wins()) do
-                    local buf = vim.api.nvim_win_get_buf(win)
-                    if vim.bo[buf].filetype == "lazygit" then
-                        pcall(vim.api.nvim_win_close, win, true)
-                    end
-                end
-            end,
-        })
-    end,
 }

@@ -18,6 +18,7 @@ return {
                 { "<leader>nd", group = "Debug" },
                 { "<leader>j", group = "package.json" },
                 { "<leader>u", group = "UI" },
+                { "<leader>s", group = "Split" },
             },
         },
     },

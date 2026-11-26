@@ -43,6 +43,13 @@ nvim-dap + dap-ui.
 | `<leader>a` | Harpoon: add file |
 | `<leader>h` | Harpoon: menu |
 | `<leader>1`..`<leader>4` | Harpoon: jump to file 1–4 |
+| `<leader>sl` | Split line at cursor (opposite of `J`) |
+| `J` / `K` (visual) | Move selected lines down / up, re-indenting |
+| `P` (visual) | Paste over selection, keep yank (built-in; `p` swaps the yank) |
+| `J` | Join lines, cursor stays put |
+| `<leader>rw` | Replace word under cursor in whole file (type new name, Enter) |
+| `<C-d>` `<C-u>` `n` `N` | Scroll / next match, recentred with `zz` |
+| `Q` | Disabled (stops accidental macro replay) |
 
 ### LSP (in a code buffer)
 | Key | Action |
@@ -111,7 +118,7 @@ Opens the folder as plain text. Edit it like any buffer, then `:w` to apply. Sim
 ### Git (`<leader>g`)
 | Key | Action |
 |-----|--------|
-| `<leader>gg` | Open LazyGit |
+| `<leader>gg` | Git status window (fugitive): `s` stage, `u` unstage, `=` inline diff, `cc` commit, `:Git push` |
 | `<leader>gf` | Git files (tracked) |
 | `<leader>gt` | Git status (changed files) |
 | `<leader>gc` / `<leader>gC` | Git log / log for current file |
@@ -165,11 +172,11 @@ How it behaves:
 - "main" is the first of `origin/main`, `origin/master`, `main`, `master` (`gitutil.lua`),
   and the diff base is the merge-base with it — the same thing a PR shows. Fetch first if
   `origin/main` is stale. `<leader>gV` uses the same ref.
-- The panel refreshes on save and on focus (e.g. after committing in lazygit); `r` also
+- The panel refreshes on save and on focus (e.g. after committing in fugitive); `r` also
   re-resolves the base (after a rebase).
 - Viewed marks last for the nvim session only.
 
-**delta** renders every text diff: `git diff`/`log`/`show` in the shell, lazygit's diff pane,
+**delta** renders every text diff: `git diff`/`log`/`show` in the shell,
 the snacks git pickers (`gt`/`gc`/`gC`/`gz`/`gv`/`gV`) and the review panel's `p` preview
 (`previewers.diff.style = "terminal"` in `snacks.lua`). In-buffer views (gitsigns hunks,
 diffview) use Neovim's own diff highlighting instead.
@@ -244,7 +251,6 @@ Run from a terminal (the suite is slow + pnpm, so no in-editor plugin):
 |-----|--------|
 | `<C-\>` | Toggle floating terminal (snacks) · inside it: `<Esc><Esc>` normal mode, `q` hides it |
 | insert: `<C-x>` `<C-e>` `<CR>` `<Tab>` `<S-Tab>` | completion: show · cancel · accept · next/snippet · prev |
-| `<leader>uc` | Toggle Copilot completions — flips `vim.g.copilot_blink`, which gates the `copilot` blink source in `lua/plugins/completion.lua`. Copilot has no inline ghost-text here (`suggestion = { enabled = false }` in `lua/plugins/copilot.lua`), so its suggestions only ever arrive inside the blink menu; turning the source off removes them completely while the LSP client stays attached, so flipping it back needs no reload. State is global and resets on restart. |
 
 ---
 
@@ -267,6 +273,7 @@ Run from a terminal (the suite is slow + pnpm, so no in-editor plugin):
 | **Monochrome** | greyscale + accents; the only theme driven by `palette.lua` |
 | **Gruvbox Distinct** | gruvbox hard background, Monochrome's warm accents — orange keywords, red methods, rose members |
 | **Gruvbox Classic** | gruvbox hard background and gruvbox's own hues, plus orange comments; keywords split three ways |
+| **Mono Soft** | Mono Amplified (black/white) with selections, picker row, borders and popups as dark greys instead of solid white |
 
 Shared gruvbox UI furniture — fg-only git status colours, subtle diff tints, the
 diffview / snacks groups — lives in `lua/config/gruvbox_chrome.lua` rather
@@ -348,5 +355,3 @@ don't read `palette.lua` — edit the `c` table at the top of their file, then
   Still wrong in both: `<<` stream chains and wrapped template arguments — clang-format
   fixes those on `:w`. Treesitter also puts the `: member_(x)` line itself at the
   function's own indent rather than +4; the next Enter is correct.
-- Do NOT probe this config with scripted `nvim --headless` runs that enter insert mode.
-  See the comment in `lua/plugins/copilot.lua` — it cost two hard resets on 2026-09-08.
