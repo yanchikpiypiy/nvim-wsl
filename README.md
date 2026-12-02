@@ -252,18 +252,6 @@ Run from a terminal (the suite is slow + pnpm, so no in-editor plugin):
 | `<C-\>` | Toggle floating terminal (snacks) · inside it: `<Esc><Esc>` normal mode, `q` hides it |
 | insert: `<C-x>` `<C-e>` `<CR>` `<Tab>` `<S-Tab>` | completion: show · cancel · accept · next/snippet · prev |
 
-### Sessions — persistence.nvim (`lua/plugins/persistence.lua`)
-Plain `nvim` (no file given) reopens the last files, splits and cursor spots for the current folder.
-`nvim file` opens just that file. Saved on quit and on every buffer switch/focus loss, so a
-hard shutdown keeps the layout; tmux restores relaunch plain `nvim`, so they land back here.
-Session files: `~/.local/state/nvim/sessions/`.
-
-| Key | Action |
-|-----|--------|
-| `<leader>Sl` | load this folder's session |
-| `<leader>Sp` | pick any saved session |
-| `<leader>Sd` | stop saving for this run (e.g. a throwaway nvim) |
-
 ---
 
 ## Themes
